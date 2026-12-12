@@ -1,0 +1,19 @@
+# 원본 영상은 파일당 100 MB를 넘어서 GitHub에 못 올림 -> 클라우드 링크로 제출
+*.MOV
+*.mov
+*.mp4
+data/videos/
+
+# 확인용 임시 파일
+_check/
+
+# 환경
+venv/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# 과제 문서와 개인 작업 메모는 저장소에 올리지 않음
+Term Project.pdf
+CV_TermProject_*
