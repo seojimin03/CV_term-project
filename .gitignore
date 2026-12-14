@@ -17,3 +17,7 @@ __pycache__/
 # 과제 문서와 개인 작업 메모는 저장소에 올리지 않음
 Term Project.pdf
 CV_TermProject_*
+
+# 보고서 원본(Word)과 Word 잠금 파일
+*.docx
+~$*
