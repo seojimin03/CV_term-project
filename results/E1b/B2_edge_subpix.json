@@ -1,0 +1,68 @@
+{
+ "cfg": {
+  "edge_r": 10,
+  "subpixel": true
+ },
+ "rows": {
+  "down1.5": {
+   "kp_a": 108,
+   "kp_b": 71,
+   "matches": 42,
+   "correct": 25,
+   "precision": 0.5952380952380952,
+   "repeat": 0.4537037037037037,
+   "ori_err_deg": 0.0,
+   "near_miss": 0.023809523809523808
+  },
+  "down2.0": {
+   "kp_a": 108,
+   "kp_b": 48,
+   "matches": 49,
+   "correct": 34,
+   "precision": 0.6938775510204082,
+   "repeat": 0.37037037037037035,
+   "ori_err_deg": 0.0,
+   "near_miss": 0.0
+  },
+  "down3.0": {
+   "kp_a": 108,
+   "kp_b": 29,
+   "matches": 35,
+   "correct": 14,
+   "precision": 0.4,
+   "repeat": 0.19444444444444445,
+   "ori_err_deg": 0.0,
+   "near_miss": 0.0
+  },
+  "rot15": {
+   "kp_a": 108,
+   "kp_b": 138,
+   "matches": 36,
+   "correct": 26,
+   "precision": 0.7222222222222222,
+   "repeat": 0.6759259259259259,
+   "ori_err_deg": 5.0000000000000036,
+   "near_miss": 0.0
+  },
+  "rot30": {
+   "kp_a": 108,
+   "kp_b": 117,
+   "matches": 65,
+   "correct": 57,
+   "precision": 0.8769230769230769,
+   "repeat": 0.6203703703703703,
+   "ori_err_deg": 1.4033418597069752e-14,
+   "near_miss": 0.015384615384615385
+  },
+  "rot90": {
+   "kp_a": 108,
+   "kp_b": 37,
+   "matches": 36,
+   "correct": 28,
+   "precision": 0.7777777777777778,
+   "repeat": 0.25925925925925924,
+   "ori_err_deg": 1.4033418597069752e-14,
+   "near_miss": 0.0
+  }
+ }
+}

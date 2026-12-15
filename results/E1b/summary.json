@@ -1,0 +1,539 @@
+{
+ "final_cfg": {
+  "edge_r": 10,
+  "subpixel": true,
+  "ori_refine": true,
+  "scale_window": true,
+  "secondary": true
+ },
+ "steps": {
+  "B0 baseline (lecture)": {
+   "correct_sum": 417,
+   "precision_mean": 0.38163407984538567,
+   "per_pair": {
+    "down1.5": [
+     39,
+     0.264
+    ],
+    "down2.0": [
+     83,
+     0.384
+    ],
+    "down3.0": [
+     22,
+     0.183
+    ],
+    "rot15": [
+     32,
+     0.235
+    ],
+    "rot30": [
+     105,
+     0.5
+    ],
+    "rot90": [
+     136,
+     0.723
+    ]
+   },
+   "cfg": {}
+  },
+  "B1 + edge rejection": {
+   "correct_sum": 196,
+   "precision_mean": 0.591865052227247,
+   "per_pair": {
+    "down1.5": [
+     27,
+     0.587
+    ],
+    "down2.0": [
+     36,
+     0.621
+    ],
+    "down3.0": [
+     12,
+     0.343
+    ],
+    "rot15": [
+     29,
+     0.617
+    ],
+    "rot30": [
+     56,
+     0.691
+    ],
+    "rot90": [
+     36,
+     0.692
+    ]
+   },
+   "cfg": {
+    "edge_r": 10
+   }
+  },
+  "B2 + sub-pixel/scale localization": {
+   "correct_sum": 184,
+   "precision_mean": 0.6776731205302634,
+   "per_pair": {
+    "down1.5": [
+     25,
+     0.595
+    ],
+    "down2.0": [
+     34,
+     0.694
+    ],
+    "down3.0": [
+     14,
+     0.4
+    ],
+    "rot15": [
+     26,
+     0.722
+    ],
+    "rot30": [
+     57,
+     0.877
+    ],
+    "rot90": [
+     28,
+     0.778
+    ]
+   },
+   "cfg": {
+    "edge_r": 10,
+    "subpixel": true
+   }
+  },
+  "B3 + orientation weighting & peak interpolation": {
+   "correct_sum": 198,
+   "precision_mean": 0.6946457752349756,
+   "per_pair": {
+    "down1.5": [
+     19,
+     0.5
+    ],
+    "down2.0": [
+     36,
+     0.8
+    ],
+    "down3.0": [
+     16,
+     0.552
+    ],
+    "rot15": [
+     45,
+     0.789
+    ],
+    "rot30": [
+     54,
+     0.844
+    ],
+    "rot90": [
+     28,
+     0.683
+    ]
+   },
+   "cfg": {
+    "edge_r": 10,
+    "subpixel": true,
+    "ori_refine": true
+   }
+  },
+  "B4 + window scaled by sigma": {
+   "correct_sum": 201,
+   "precision_mean": 0.8192130412528297,
+   "per_pair": {
+    "down1.5": [
+     37,
+     0.925
+    ],
+    "down2.0": [
+     28,
+     0.737
+    ],
+    "down3.0": [
+     15,
+     0.652
+    ],
+    "rot15": [
+     48,
+     0.906
+    ],
+    "rot30": [
+     46,
+     0.852
+    ],
+    "rot90": [
+     27,
+     0.844
+    ]
+   },
+   "cfg": {
+    "edge_r": 10,
+    "subpixel": true,
+    "ori_refine": true,
+    "scale_window": true
+   }
+  },
+  "B5 + secondary orientations (FINAL)": {
+   "correct_sum": 272,
+   "precision_mean": 0.81468122007035,
+   "per_pair": {
+    "down1.5": [
+     50,
+     0.926
+    ],
+    "down2.0": [
+     37,
+     0.638
+    ],
+    "down3.0": [
+     17,
+     0.708
+    ],
+    "rot15": [
+     68,
+     0.895
+    ],
+    "rot30": [
+     66,
+     0.892
+    ],
+    "rot90": [
+     34,
+     0.829
+    ]
+   },
+   "cfg": {
+    "edge_r": 10,
+    "subpixel": true,
+    "ori_refine": true,
+    "scale_window": true,
+    "secondary": true
+   }
+  }
+ },
+ "ablation": {
+  "FINAL - edge_r": {
+   "correct_sum": 508,
+   "precision_mean": 0.5682566518086448,
+   "per_pair": {
+    "down1.5": [
+     117,
+     0.741
+    ],
+    "down2.0": [
+     74,
+     0.49
+    ],
+    "down3.0": [
+     35,
+     0.307
+    ],
+    "rot15": [
+     77,
+     0.606
+    ],
+    "rot30": [
+     108,
+     0.597
+    ],
+    "rot90": [
+     97,
+     0.669
+    ]
+   },
+   "cfg": {
+    "subpixel": true,
+    "ori_refine": true,
+    "scale_window": true,
+    "secondary": true
+   }
+  },
+  "FINAL - subpixel": {
+   "correct_sum": 325,
+   "precision_mean": 0.7074920036045401,
+   "per_pair": {
+    "down1.5": [
+     59,
+     0.776
+    ],
+    "down2.0": [
+     46,
+     0.63
+    ],
+    "down3.0": [
+     22,
+     0.667
+    ],
+    "rot15": [
+     79,
+     0.76
+    ],
+    "rot30": [
+     75,
+     0.735
+    ],
+    "rot90": [
+     44,
+     0.677
+    ]
+   },
+   "cfg": {
+    "edge_r": 10,
+    "ori_refine": true,
+    "scale_window": true,
+    "secondary": true
+   }
+  },
+  "FINAL - ori_refine": {
+   "correct_sum": 229,
+   "precision_mean": 0.7861355935286989,
+   "per_pair": {
+    "down1.5": [
+     52,
+     0.881
+    ],
+    "down2.0": [
+     34,
+     0.756
+    ],
+    "down3.0": [
+     16,
+     0.615
+    ],
+    "rot15": [
+     33,
+     0.786
+    ],
+    "rot30": [
+     63,
+     0.863
+    ],
+    "rot90": [
+     31,
+     0.816
+    ]
+   },
+   "cfg": {
+    "edge_r": 10,
+    "subpixel": true,
+    "scale_window": true,
+    "secondary": true
+   }
+  },
+  "FINAL - scale_window": {
+   "correct_sum": 263,
+   "precision_mean": 0.653277102235721,
+   "per_pair": {
+    "down1.5": [
+     22,
+     0.423
+    ],
+    "down2.0": [
+     46,
+     0.667
+    ],
+    "down3.0": [
+     16,
+     0.432
+    ],
+    "rot15": [
+     68,
+     0.829
+    ],
+    "rot30": [
+     76,
+     0.854
+    ],
+    "rot90": [
+     35,
+     0.714
+    ]
+   },
+   "cfg": {
+    "edge_r": 10,
+    "subpixel": true,
+    "ori_refine": true,
+    "secondary": true
+   }
+  },
+  "FINAL - secondary": {
+   "correct_sum": 201,
+   "precision_mean": 0.8192130412528297,
+   "per_pair": {
+    "down1.5": [
+     37,
+     0.925
+    ],
+    "down2.0": [
+     28,
+     0.737
+    ],
+    "down3.0": [
+     15,
+     0.652
+    ],
+    "rot15": [
+     48,
+     0.906
+    ],
+    "rot30": [
+     46,
+     0.852
+    ],
+    "rot90": [
+     27,
+     0.844
+    ]
+   },
+   "cfg": {
+    "edge_r": 10,
+    "subpixel": true,
+    "ori_refine": true,
+    "scale_window": true
+   }
+  }
+ },
+ "rejected": {
+  "FINAL + soft binning & Gaussian weighting": {
+   "correct_sum": 282,
+   "precision_mean": 0.7336997747390219,
+   "per_pair": {
+    "down1.5": [
+     50,
+     0.806
+    ],
+    "down2.0": [
+     41,
+     0.641
+    ],
+    "down3.0": [
+     17,
+     0.515
+    ],
+    "rot15": [
+     74,
+     0.892
+    ],
+    "rot30": [
+     66,
+     0.825
+    ],
+    "rot90": [
+     34,
+     0.723
+    ]
+   },
+   "cfg": {
+    "edge_r": 10,
+    "subpixel": true,
+    "ori_refine": true,
+    "scale_window": true,
+    "secondary": true,
+    "soft": true
+   }
+  },
+  "FINAL + clip 0.2": {
+   "correct_sum": 274,
+   "precision_mean": 0.8224649745496011,
+   "per_pair": {
+    "down1.5": [
+     51,
+     0.864
+    ],
+    "down2.0": [
+     39,
+     0.696
+    ],
+    "down3.0": [
+     17,
+     0.68
+    ],
+    "rot15": [
+     68,
+     0.907
+    ],
+    "rot30": [
+     65,
+     0.915
+    ],
+    "rot90": [
+     34,
+     0.872
+    ]
+   },
+   "cfg": {
+    "edge_r": 10,
+    "subpixel": true,
+    "ori_refine": true,
+    "scale_window": true,
+    "secondary": true,
+    "clip": 0.2
+   }
+  }
+ },
+ "frame008": {
+  "baseline": {
+   "correct_sum": 1028,
+   "precision_mean": 0.4379510339119909,
+   "per_pair": {
+    "down1.5": [
+     56,
+     0.271
+    ],
+    "down2.0": [
+     167,
+     0.49
+    ],
+    "down3.0": [
+     33,
+     0.136
+    ],
+    "rot15": [
+     42,
+     0.241
+    ],
+    "rot30": [
+     173,
+     0.544
+    ],
+    "rot90": [
+     557,
+     0.946
+    ]
+   }
+  },
+  "final": {
+   "correct_sum": 650,
+   "precision_mean": 0.8419536646096873,
+   "per_pair": {
+    "down1.5": [
+     101,
+     0.835
+    ],
+    "down2.0": [
+     76,
+     0.784
+    ],
+    "down3.0": [
+     44,
+     0.698
+    ],
+    "rot15": [
+     108,
+     0.844
+    ],
+    "rot30": [
+     130,
+     0.897
+    ],
+    "rot90": [
+     191,
+     0.995
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+iter20_tau1    inliers   78.9 ± 6.30   at tau3  110.8 ± 6.61
+iter20_tau3    inliers  119.5 ± 1.71   at tau3  119.5 ± 1.71
+iter20_tau10   inliers  128.8 ± 0.02   at tau3  121.4 ± 0.00
+iter100_tau1   inliers   81.9 ± 3.97   at tau3  112.6 ± 4.25
+iter100_tau3   inliers  120.3 ± 0.81   at tau3  120.3 ± 0.81
+iter100_tau10  inliers  128.8 ± 0.03   at tau3  121.4 ± 0.00
+iter500_tau1   inliers   83.6 ± 2.52   at tau3  113.9 ± 2.07
+iter500_tau3   inliers  120.7 ± 0.42   at tau3  120.7 ± 0.42
+iter500_tau10  inliers  128.9 ± 0.00   at tau3  121.4 ± 0.00
+saved results/E4.json
+E4 done in 34s
+inverse_nearest    holes total         0   per frame [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+inverse_bilinear   holes total     86469   per frame [7695, 6116, 4500, 3509, 2847, 2506, 2193, 2131, 0, 2005, 2180, 2443, 2915, 3907, 5872, 10580, 25070]
+forward_nearest    holes total  15826551   per frame [1788800, 1356436, 943025, 574404, 349180, 214128, 116123, 49831, 0, 45278, 117201, 217834, 395326, 699317, 1265403, 2423773, 5270492]
+forward_bilinear   holes total   6811507   per frame [699505, 400079, 164399, 18893, 0, 0, 0, 0, 0, 0, 0, 0, 0, 57063, 349968, 1244834, 3876766]
+saved results/E5.json
+E5 done in 17s
+band0    ghost 0.0000  seam step 0.0158  (misalignment |I1-I2| 0.0204)
+band10   ghost 0.0000  seam step 0.0109  (misalignment |I1-I2| 0.0204)
+band50   ghost 0.0001  seam step 0.0107  (misalignment |I1-I2| 0.0204)
+band200  ghost 0.0004  seam step 0.0107  (misalignment |I1-I2| 0.0202)
+whole    ghost 0.0029  seam step 0.0098  (misalignment |I1-I2| 0.0193)
+saved results/E6.json
+E6 done in 67s

@@ -1,0 +1,24 @@
+
+== steps
+B0 baseline (lecture)                            correct  417  prec 38%   down1.5:39/26%  down2.0:83/38%  down3.0:22/18%  rot15:32/24%  rot30:105/50%  rot90:136/72%
+B1 + edge rejection                              correct  196  prec 59%   down1.5:27/59%  down2.0:36/62%  down3.0:12/34%  rot15:29/62%  rot30:56/69%  rot90:36/69%
+B2 + sub-pixel/scale localization                correct  184  prec 68%   down1.5:25/60%  down2.0:34/69%  down3.0:14/40%  rot15:26/72%  rot30:57/88%  rot90:28/78%
+B3 + orientation weighting & peak interpolation  correct  198  prec 69%   down1.5:19/50%  down2.0:36/80%  down3.0:16/55%  rot15:45/79%  rot30:54/84%  rot90:28/68%
+B4 + window scaled by sigma                      correct  201  prec 82%   down1.5:37/92%  down2.0:28/74%  down3.0:15/65%  rot15:48/91%  rot30:46/85%  rot90:27/84%
+B5 + secondary orientations (FINAL)              correct  272  prec 81%   down1.5:50/93%  down2.0:37/64%  down3.0:17/71%  rot15:68/90%  rot30:66/89%  rot90:34/83%
+
+== ablation
+FINAL - edge_r                                   correct  508  prec 57%   down1.5:117/74%  down2.0:74/49%  down3.0:35/31%  rot15:77/61%  rot30:108/60%  rot90:97/67%
+FINAL - subpixel                                 correct  325  prec 71%   down1.5:59/78%  down2.0:46/63%  down3.0:22/67%  rot15:79/76%  rot30:75/74%  rot90:44/68%
+FINAL - ori_refine                               correct  229  prec 79%   down1.5:52/88%  down2.0:34/76%  down3.0:16/62%  rot15:33/79%  rot30:63/86%  rot90:31/82%
+FINAL - scale_window                             correct  263  prec 65%   down1.5:22/42%  down2.0:46/67%  down3.0:16/43%  rot15:68/83%  rot30:76/85%  rot90:35/71%
+FINAL - secondary                                correct  201  prec 82%   down1.5:37/92%  down2.0:28/74%  down3.0:15/65%  rot15:48/91%  rot30:46/85%  rot90:27/84%
+
+== rejected
+FINAL + soft binning & Gaussian weighting        correct  282  prec 73%   down1.5:50/81%  down2.0:41/64%  down3.0:17/52%  rot15:74/89%  rot30:66/82%  rot90:34/72%
+FINAL + clip 0.2                                 correct  274  prec 82%   down1.5:51/86%  down2.0:39/70%  down3.0:17/68%  rot15:68/91%  rot30:65/92%  rot90:34/87%
+
+== second frame (frame_008)
+baseline   correct 1028  prec 44%
+final      correct  650  prec 84%
+saved results/E1b/summary.json

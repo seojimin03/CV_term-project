@@ -1,0 +1,17 @@
+frames 17, ref 8, canvas [6819, 2580], dropped [], 17.0 s
+     0-1: kp  143/158  matches   94 inliers   89 (95%) iters 6
+     1-2: kp  158/175  matches  103 inliers   82 (80%) iters 12
+     2-3: kp  175/217  matches  115 inliers  102 (89%) iters 5
+     3-4: kp  217/205  matches  148 inliers  134 (91%) iters 8
+     4-5: kp  205/219  matches  155 inliers  139 (90%) iters 5
+     5-6: kp  219/205  matches  150 inliers  131 (87%) iters 7
+     6-7: kp  205/217  matches  147 inliers  134 (91%) iters 9
+     7-8: kp  217/219  matches  147 inliers  127 (86%) iters 9
+     8-9: kp  219/237  matches  139 inliers  111 (80%) iters 20
+    9-10: kp  237/295  matches  158 inliers  122 (77%) iters 17
+   10-11: kp  295/292  matches  185 inliers  160 (86%) iters 22
+   11-12: kp  292/334  matches  174 inliers  133 (76%) iters 18
+   12-13: kp  334/273  matches  187 inliers  160 (86%) iters 21
+   13-14: kp  273/201  matches  149 inliers  130 (87%) iters 11
+   14-15: kp  201/143  matches  104 inliers   80 (77%) iters 23
+   15-16: kp  143/108  matches   82 inliers   68 (83%) iters 9

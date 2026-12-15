@@ -1,0 +1,71 @@
+{
+ "cfg": {
+  "edge_r": 10,
+  "subpixel": true,
+  "ori_refine": true,
+  "scale_window": true,
+  "clip": 0.2
+ },
+ "rows": {
+  "down1.5": {
+   "kp_a": 101,
+   "kp_b": 58,
+   "matches": 43,
+   "correct": 37,
+   "precision": 0.8604651162790697,
+   "repeat": 0.42574257425742573,
+   "ori_err_deg": 0.8443573328897791,
+   "near_miss": 0.0
+  },
+  "down2.0": {
+   "kp_a": 101,
+   "kp_b": 39,
+   "matches": 38,
+   "correct": 30,
+   "precision": 0.7894736842105263,
+   "repeat": 0.33663366336633666,
+   "ori_err_deg": 0.2612458953762578,
+   "near_miss": 0.0
+  },
+  "down3.0": {
+   "kp_a": 101,
+   "kp_b": 19,
+   "matches": 25,
+   "correct": 15,
+   "precision": 0.6,
+   "repeat": 0.15841584158415842,
+   "ori_err_deg": 0.33149427090710004,
+   "near_miss": 0.0
+  },
+  "rot15": {
+   "kp_a": 101,
+   "kp_b": 129,
+   "matches": 52,
+   "correct": 49,
+   "precision": 0.9423076923076923,
+   "repeat": 0.6435643564356436,
+   "ori_err_deg": 3.701351829118172,
+   "near_miss": 0.0
+  },
+  "rot30": {
+   "kp_a": 101,
+   "kp_b": 105,
+   "matches": 49,
+   "correct": 45,
+   "precision": 0.9183673469387755,
+   "repeat": 0.5445544554455446,
+   "ori_err_deg": 0.6448368717515837,
+   "near_miss": 0.0
+  },
+  "rot90": {
+   "kp_a": 101,
+   "kp_b": 37,
+   "matches": 33,
+   "correct": 27,
+   "precision": 0.8181818181818182,
+   "repeat": 0.26732673267326734,
+   "ori_err_deg": 1.4033418597069752e-14,
+   "near_miss": 0.0
+  }
+ }
+}

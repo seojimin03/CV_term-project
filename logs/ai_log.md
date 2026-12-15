@@ -23,3 +23,25 @@
 
 - 메타데이터 필드 의미(노출 시간, 게인)는 Claude가 값 패턴으로 추정. 잠금 영상에서 고정된다는 대조 결과는 있지만 공식 문서는 없음.
 - E8의 1/cos³θ 근사 (이전 대화).
+
+### 코드
+
+| 파일 | 물은 것 | AI가 쓴 것 | 내가 확인/수정한 것 |
+|---|---|---|---|
+| src/filters.py, tests/check_filters.py | 4단계 filters.py 작성 | load_gray, gaussian_kernel(반경 ceil(3σ), 정규화), reflect 패딩 separable convolution, 중심차분 gradient, cv2 대조 스크립트 | cv2.GaussianBlur(BORDER_REFLECT_101)와 최대 오차 1e-15 수준, gradient 오차 0 확인. (검토 후 수정 사항 기록) |
+| src/harris.py, tests/check_harris.py | 5단계 Harris | 구조 텐서 + 가우시안 창, R = det − k·tr², 3×3 NMS, 상대 임계값, 테두리 제외, rot90/체커보드 검사 | 상대 임계값 0.01 → 0.001로 수정(실제 프레임에서 개수가 너무 적었음) |
+| src/sift_detect.py, tests/check_sift_detect.py | 6단계 SIFT 검출 | 증분 블러 scale space, 슬라이싱 decimation, DoG, 분리형 3×3×3 max로 26-이웃 극값, contrast 0.03, 블롭/rot90 검사 | (검토 후 기록) |
+| src/sift_desc.py, src/match.py, tests/check_desc_match.py, tests/diag_e1b_edges.py | 7단계 디스크립터 + ratio test | baseline 디스크립터(36-bin 방향, 회전 16×16, 4×4×8, 단위 정규화), 행렬곱 기반 NN + ratio test, 예비 baseline 표, 에지형/코너형 분리 진단 | (검토 후 기록) |
+| src/homography.py, chain.py, warp.py, blend.py, pipeline.py, run_first_panorama.py, tests/check_homography.py | 8~9단계 | Hartley 정규화 + DLT + 대칭 transfer error + 적응형 RANSAC + 반복 refit, 체이닝/캔버스, inverse·forward 워핑, 행별 α 밴드 블렌딩, 파이프라인 | AI가 처음 쓴 단일 refit이 합성 테스트에서 0.55 px로 나와 반복 refit으로 수정 (AI 출력 오류 사례 3) |
+
+## 2026-12-14 (월)
+
+| 물은 것 | 받은 답 | 유지·수정 | 발견한 오류 |
+|---|---|---|---|
+| 예측을 IV 도입부 vs 실험별 첫 문단 | 실험별 첫 문단 + 도입부에 커밋 근거 | 실험별로 작성. E9 예측은 내 생각 그대로 유지(구체화 제안은 받지 않음) | - |
+| 예측 검토 | E1b의 clip 설명이 다른 개념(PPO)이라는 지적 등 | (반영 여부 기록) | - |
+| E1b 진행 | 플래그 기반 개선 + 실패 진단 지표(repeat, ori_err, near_miss) | 유지 | - |
+| E5 hole 계산 | AI가 쓴 footprint 정의가 반 픽셀 넓어 inverse에서도 hole이 셈해짐 | 정의 수정 | **AI 오류 4**: hole 정의 버그 |
+| E8 | 이전에 AI가 제시한 1/cos³θ 근사 | 프레임 중심에만 맞는 근사였음. 면적 stretch는 크게 과소평가 | **AI 오류 5**: 근사의 적용 범위를 말하지 않음 |
+| 체크포인트 검사 | AI가 체크포인트와 파이프라인 H를 대조해 쌍 1-2의 RANSAC 조기 종료를 찾음 | min_iter 하한 추가 | **AI 코드 결함 6**: 적응형 종료만 쓴 RANSAC이 일부 시드에서 국소 합의 집합에 멈춤 |
+| 마킹 도구 | AI가 만든 도구가 5점에서 멈추지 않아 0-1에 8점이 찍힘 | 5점 후 자동으로 다음 쌍, --redo 옵션 추가 | 도구 결함 |

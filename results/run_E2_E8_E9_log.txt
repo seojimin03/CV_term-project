@@ -1,0 +1,39 @@
+ratio   off: matches 221  inliers 125  ratio 57% (min 42%)  iters adaptive 75  needed 50
+ratio   0.6: matches 121  inliers 110  ratio 91% (min 82%)  iters adaptive 10  needed 4
+ratio  0.75: matches 135  inliers 117  ratio 87% (min 67%)  iters adaptive 12  needed 6
+ratio   0.9: matches 162  inliers 122  ratio 76% (min 65%)  iters adaptive 22  needed 13
+saved results/E2.json
+E2 done in 7s
+ref first  canvas [12586, 6956]  dropped [13, 14, 15, 16]  err None
+   theta [0.0, 2.4, 5.9, 10.8, 15.6, 20.1, 24.6, 29.0, 33.7, 38.7, 43.8, 48.7, 54.3, 59.9, 65.8, 71.8, 77.4]
+   stretch [1.0, 0.99, 1.01, 1.05, 1.14, 1.27, 1.46, 1.75, 2.24, 3.14, 5.08, 10.13, 43.94, None, None, None, None]
+ref middle canvas [6819, 2580]  dropped []  err None
+   theta [33.7, 31.3, 27.8, 22.9, 18.1, 13.6, 9.1, 4.7, 0.0, 5.0, 10.1, 15.0, 20.6, 26.2, 32.2, 38.1, 43.8]
+   stretch [2.89, 2.42, 1.96, 1.56, 1.31, 1.17, 1.07, 1.02, 1.0, 1.01, 1.06, 1.16, 1.35, 1.68, 2.3, 3.57, 6.65]
+saved results/E8.json
+E8 done in 6s
+     0-1: matches   87 inliers   58 (67%) iters 21
+     1-2: matches   69 inliers   39 (57%) iters 60
+     2-3: matches   71 inliers   32 (45%) iters 131
+     3-4: matches   62 inliers   28 (45%) iters 109
+     4-5: matches   61 inliers   28 (46%) iters 128
+     5-6: matches   63 inliers   22 (35%) iters 308
+     6-7: matches   70 inliers   18 (26%) iters 847
+     7-8: matches  103 inliers   42 (41%) iters 182
+     8-9: matches   94 inliers   24 (26%) iters 1082
+    9-10: matches   95 inliers   38 (40%) iters 222
+   10-11: matches   83 inliers   23 (28%) iters 931
+   11-12: matches   81 inliers   20 (25%) iters 1237
+   12-13: matches   83 inliers   29 (35%) iters 307
+   13-14: matches   61 inliers   20 (33%) iters 397
+   14-15: matches   73 inliers   28 (38%) iters 284
+   15-16: matches   55 inliers   18 (33%) iters 400
+   16-17: matches   43 inliers   23 (53%) iters 65
+   17-18: matches   63 inliers   23 (37%) iters 257
+   18-19: matches   64 inliers   28 (44%) iters 196
+   19-20: matches   87 inliers   38 (44%) iters 139
+   20-21: matches   92 inliers   46 (50%) iters 104
+   21-22: matches  109 inliers   53 (49%) iters 94
+   22-23: matches  141 inliers   62 (44%) iters 212
+saved results/E9.json
+E9 done in 19s

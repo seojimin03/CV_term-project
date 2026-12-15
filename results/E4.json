@@ -1,0 +1,956 @@
+{
+ "iter20_tau1": {
+  "pairs": [
+   {
+    "inliers_mean": 69.7,
+    "inliers_std": 5.367494760127857,
+    "at_tau3_mean": 84.9,
+    "at_tau3_std": 5.974110812497538
+   },
+   {
+    "inliers_mean": 71.4,
+    "inliers_std": 5.868560300448484,
+    "at_tau3_mean": 82.3,
+    "at_tau3_std": 4.712748667179271
+   },
+   {
+    "inliers_mean": 63.2,
+    "inliers_std": 7.6000000000000005,
+    "at_tau3_mean": 92.7,
+    "at_tau3_std": 9.778036612735708
+   },
+   {
+    "inliers_mean": 68.3,
+    "inliers_std": 12.313001258832063,
+    "at_tau3_mean": 121.3,
+    "at_tau3_std": 8.295179322956194
+   },
+   {
+    "inliers_mean": 109.2,
+    "inliers_std": 1.661324772583615,
+    "at_tau3_mean": 136.6,
+    "at_tau3_std": 2.3748684174075834
+   },
+   {
+    "inliers_mean": 114.1,
+    "inliers_std": 2.467792535850613,
+    "at_tau3_mean": 130.4,
+    "at_tau3_std": 0.4898979485566356
+   },
+   {
+    "inliers_mean": 114.8,
+    "inliers_std": 3.026549190084311,
+    "at_tau3_mean": 130.9,
+    "at_tau3_std": 0.9433981132056604
+   },
+   {
+    "inliers_mean": 93.5,
+    "inliers_std": 5.869412236331676,
+    "at_tau3_mean": 122.4,
+    "at_tau3_std": 2.6532998322843198
+   },
+   {
+    "inliers_mean": 58.5,
+    "inliers_std": 9.002777349240622,
+    "at_tau3_mean": 101.7,
+    "at_tau3_std": 6.165225056719342
+   },
+   {
+    "inliers_mean": 62.4,
+    "inliers_std": 5.257375771237966,
+    "at_tau3_mean": 111.0,
+    "at_tau3_std": 5.422176684690384
+   },
+   {
+    "inliers_mean": 90.5,
+    "inliers_std": 7.406078584514209,
+    "at_tau3_mean": 148.5,
+    "at_tau3_std": 15.888675212238432
+   },
+   {
+    "inliers_mean": 68.7,
+    "inliers_std": 11.331813623599711,
+    "at_tau3_mean": 112.9,
+    "at_tau3_std": 15.462535367784934
+   },
+   {
+    "inliers_mean": 79.9,
+    "inliers_std": 11.631422956801115,
+    "at_tau3_mean": 133.9,
+    "at_tau3_std": 18.37090090333079
+   },
+   {
+    "inliers_mean": 83.1,
+    "inliers_std": 5.838664230798,
+    "at_tau3_mean": 120.5,
+    "at_tau3_std": 3.8013155617496426
+   },
+   {
+    "inliers_mean": 62.0,
+    "inliers_std": 2.569046515733026,
+    "at_tau3_mean": 78.1,
+    "at_tau3_std": 1.7
+   },
+   {
+    "inliers_mean": 53.5,
+    "inliers_std": 3.556683848755748,
+    "at_tau3_mean": 64.4,
+    "at_tau3_std": 3.8000000000000003
+   }
+  ],
+  "mean": {
+   "inliers_mean": 78.92500000000001,
+   "inliers_std": 6.297999870933689,
+   "at_tau3_mean": 110.78125,
+   "at_tau3_std": 6.614523032083527
+  }
+ },
+ "iter20_tau3": {
+  "pairs": [
+   {
+    "inliers_mean": 89.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 89.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 93.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 93.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 100.7,
+    "inliers_std": 2.8653097563788803,
+    "at_tau3_mean": 100.7,
+    "at_tau3_std": 2.8653097563788803
+   },
+   {
+    "inliers_mean": 131.6,
+    "inliers_std": 1.9595917942265424,
+    "at_tau3_mean": 131.6,
+    "at_tau3_std": 1.9595917942265424
+   },
+   {
+    "inliers_mean": 138.4,
+    "inliers_std": 1.8,
+    "at_tau3_mean": 138.4,
+    "at_tau3_std": 1.8
+   },
+   {
+    "inliers_mean": 132.4,
+    "inliers_std": 1.9595917942265422,
+    "at_tau3_mean": 132.4,
+    "at_tau3_std": 1.9595917942265422
+   },
+   {
+    "inliers_mean": 134.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 134.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 126.5,
+    "inliers_std": 1.02469507659596,
+    "at_tau3_mean": 126.5,
+    "at_tau3_std": 1.02469507659596
+   },
+   {
+    "inliers_mean": 110.0,
+    "inliers_std": 3.0983866769659336,
+    "at_tau3_mean": 110.0,
+    "at_tau3_std": 3.0983866769659336
+   },
+   {
+    "inliers_mean": 120.4,
+    "inliers_std": 2.727636339397171,
+    "at_tau3_mean": 120.4,
+    "at_tau3_std": 2.727636339397171
+   },
+   {
+    "inliers_mean": 160.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 160.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 139.8,
+    "inliers_std": 4.044749683231337,
+    "at_tau3_mean": 139.8,
+    "at_tau3_std": 4.044749683231337
+   },
+   {
+    "inliers_mean": 161.5,
+    "inliers_std": 1.857417562100671,
+    "at_tau3_mean": 161.5,
+    "at_tau3_std": 1.857417562100671
+   },
+   {
+    "inliers_mean": 130.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 130.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 78.4,
+    "inliers_std": 4.8,
+    "at_tau3_mean": 78.4,
+    "at_tau3_std": 4.8
+   },
+   {
+    "inliers_mean": 66.7,
+    "inliers_std": 1.1874342087037917,
+    "at_tau3_mean": 66.7,
+    "at_tau3_std": 1.1874342087037917
+   }
+  ],
+  "mean": {
+   "inliers_mean": 119.52499999999999,
+   "inliers_std": 1.707800805739177,
+   "at_tau3_mean": 119.52499999999999,
+   "at_tau3_std": 1.707800805739177
+  }
+ },
+ "iter20_tau10": {
+  "pairs": [
+   {
+    "inliers_mean": 89.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 89.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 95.1,
+    "inliers_std": 0.30000000000000004,
+    "at_tau3_mean": 93.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 106.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 103.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 140.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 134.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 142.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 139.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 139.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 136.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 135.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 134.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 132.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 127.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 128.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 112.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 146.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 125.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 168.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 160.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 162.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 143.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 175.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 165.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 138.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 131.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 97.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 83.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 69.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 68.0,
+    "at_tau3_std": 0.0
+   }
+  ],
+  "mean": {
+   "inliers_mean": 128.81875,
+   "inliers_std": 0.018750000000000003,
+   "at_tau3_mean": 121.375,
+   "at_tau3_std": 0.0
+  }
+ },
+ "iter100_tau1": {
+  "pairs": [
+   {
+    "inliers_mean": 73.6,
+    "inliers_std": 3.0066592756745822,
+    "at_tau3_mean": 88.3,
+    "at_tau3_std": 2.0999999999999996
+   },
+   {
+    "inliers_mean": 74.5,
+    "inliers_std": 0.9219544457292888,
+    "at_tau3_mean": 82.9,
+    "at_tau3_std": 2.071231517720798
+   },
+   {
+    "inliers_mean": 69.9,
+    "inliers_std": 1.972308292331602,
+    "at_tau3_mean": 93.7,
+    "at_tau3_std": 3.63455636907725
+   },
+   {
+    "inliers_mean": 74.9,
+    "inliers_std": 3.176476034853718,
+    "at_tau3_mean": 125.2,
+    "at_tau3_std": 5.491812087098392
+   },
+   {
+    "inliers_mean": 108.9,
+    "inliers_std": 2.7,
+    "at_tau3_mean": 137.4,
+    "at_tau3_std": 1.8
+   },
+   {
+    "inliers_mean": 115.5,
+    "inliers_std": 1.6278820596099706,
+    "at_tau3_mean": 130.2,
+    "at_tau3_std": 0.4
+   },
+   {
+    "inliers_mean": 116.4,
+    "inliers_std": 2.244994432064365,
+    "at_tau3_mean": 131.7,
+    "at_tau3_std": 0.9
+   },
+   {
+    "inliers_mean": 96.8,
+    "inliers_std": 4.749736834815167,
+    "at_tau3_mean": 121.0,
+    "at_tau3_std": 1.8439088914585775
+   },
+   {
+    "inliers_mean": 63.7,
+    "inliers_std": 4.796873982084583,
+    "at_tau3_mean": 106.5,
+    "at_tau3_std": 3.3241540277189325
+   },
+   {
+    "inliers_mean": 66.1,
+    "inliers_std": 4.548626166217663,
+    "at_tau3_mean": 112.5,
+    "at_tau3_std": 3.0413812651491097
+   },
+   {
+    "inliers_mean": 88.0,
+    "inliers_std": 6.971370023173351,
+    "at_tau3_mean": 149.2,
+    "at_tau3_std": 13.570556362949901
+   },
+   {
+    "inliers_mean": 73.4,
+    "inliers_std": 8.13879597975032,
+    "at_tau3_mean": 115.8,
+    "at_tau3_std": 9.293008124391156
+   },
+   {
+    "inliers_mean": 83.5,
+    "inliers_std": 9.583840566286565,
+    "at_tau3_mean": 145.8,
+    "at_tau3_std": 13.504073459515835
+   },
+   {
+    "inliers_mean": 86.6,
+    "inliers_std": 4.152107898405339,
+    "at_tau3_mean": 118.1,
+    "at_tau3_std": 3.986226285598949
+   },
+   {
+    "inliers_mean": 61.9,
+    "inliers_std": 2.981610303175115,
+    "at_tau3_mean": 77.0,
+    "at_tau3_std": 2.0976176963403033
+   },
+   {
+    "inliers_mean": 56.5,
+    "inliers_std": 1.91049731745428,
+    "at_tau3_mean": 66.0,
+    "at_tau3_std": 1.0
+   }
+  ],
+  "mean": {
+   "inliers_mean": 81.8875,
+   "inliers_std": 3.967733350726619,
+   "at_tau3_mean": 112.58125000000001,
+   "at_tau3_std": 4.2536578804387
+  }
+ },
+ "iter100_tau3": {
+  "pairs": [
+   {
+    "inliers_mean": 89.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 89.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 93.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 93.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 102.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 102.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 132.4,
+    "inliers_std": 1.9595917942265424,
+    "at_tau3_mean": 132.4,
+    "at_tau3_std": 1.9595917942265424
+   },
+   {
+    "inliers_mean": 139.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 139.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 135.0,
+    "inliers_std": 1.4142135623730951,
+    "at_tau3_mean": 135.0,
+    "at_tau3_std": 1.4142135623730951
+   },
+   {
+    "inliers_mean": 134.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 134.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 127.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 127.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 110.8,
+    "inliers_std": 1.8330302779823358,
+    "at_tau3_mean": 110.8,
+    "at_tau3_std": 1.8330302779823358
+   },
+   {
+    "inliers_mean": 121.2,
+    "inliers_std": 2.0880613017821097,
+    "at_tau3_mean": 121.2,
+    "at_tau3_std": 2.0880613017821097
+   },
+   {
+    "inliers_mean": 160.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 160.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 141.9,
+    "inliers_std": 2.913760456866693,
+    "at_tau3_mean": 141.9,
+    "at_tau3_std": 2.913760456866693
+   },
+   {
+    "inliers_mean": 162.0,
+    "inliers_std": 1.9493588689617927,
+    "at_tau3_mean": 162.0,
+    "at_tau3_std": 1.9493588689617927
+   },
+   {
+    "inliers_mean": 130.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 130.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 80.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 80.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 67.0,
+    "inliers_std": 0.7745966692414834,
+    "at_tau3_mean": 67.0,
+    "at_tau3_std": 0.7745966692414834
+   }
+  ],
+  "mean": {
+   "inliers_mean": 120.26875,
+   "inliers_std": 0.8082883082146283,
+   "at_tau3_mean": 120.26875,
+   "at_tau3_std": 0.8082883082146283
+  }
+ },
+ "iter100_tau10": {
+  "pairs": [
+   {
+    "inliers_mean": 89.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 89.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 95.4,
+    "inliers_std": 0.4898979485566356,
+    "at_tau3_mean": 93.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 106.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 103.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 140.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 134.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 142.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 139.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 139.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 136.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 135.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 134.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 132.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 127.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 128.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 112.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 146.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 125.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 168.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 160.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 162.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 143.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 175.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 165.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 138.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 131.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 97.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 83.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 69.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 68.0,
+    "at_tau3_std": 0.0
+   }
+  ],
+  "mean": {
+   "inliers_mean": 128.8375,
+   "inliers_std": 0.030618621784789725,
+   "at_tau3_mean": 121.375,
+   "at_tau3_std": 0.0
+  }
+ },
+ "iter500_tau1": {
+  "pairs": [
+   {
+    "inliers_mean": 74.4,
+    "inliers_std": 0.9165151389911679,
+    "at_tau3_mean": 89.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 75.0,
+    "inliers_std": 1.0954451150103321,
+    "at_tau3_mean": 83.2,
+    "at_tau3_std": 1.9899748742132397
+   },
+   {
+    "inliers_mean": 71.2,
+    "inliers_std": 1.7204650534085253,
+    "at_tau3_mean": 96.2,
+    "at_tau3_std": 5.268775948927796
+   },
+   {
+    "inliers_mean": 74.1,
+    "inliers_std": 0.9433981132056604,
+    "at_tau3_mean": 127.7,
+    "at_tau3_std": 0.9
+   },
+   {
+    "inliers_mean": 109.4,
+    "inliers_std": 1.8,
+    "at_tau3_mean": 138.3,
+    "at_tau3_std": 0.45825756949558405
+   },
+   {
+    "inliers_mean": 115.6,
+    "inliers_std": 1.1135528725660042,
+    "at_tau3_mean": 130.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 117.7,
+    "inliers_std": 0.45825756949558394,
+    "at_tau3_mean": 132.2,
+    "at_tau3_std": 0.4
+   },
+   {
+    "inliers_mean": 97.7,
+    "inliers_std": 2.1470910553583886,
+    "at_tau3_mean": 120.2,
+    "at_tau3_std": 0.4
+   },
+   {
+    "inliers_mean": 67.3,
+    "inliers_std": 4.001249804748512,
+    "at_tau3_mean": 105.3,
+    "at_tau3_std": 2.72213151776324
+   },
+   {
+    "inliers_mean": 66.8,
+    "inliers_std": 4.190465367951393,
+    "at_tau3_mean": 112.6,
+    "at_tau3_std": 3.0066592756745814
+   },
+   {
+    "inliers_mean": 91.0,
+    "inliers_std": 5.059644256269407,
+    "at_tau3_mean": 156.6,
+    "at_tau3_std": 1.6852299546352716
+   },
+   {
+    "inliers_mean": 75.6,
+    "inliers_std": 5.462600113499065,
+    "at_tau3_mean": 118.5,
+    "at_tau3_std": 3.8275318418009276
+   },
+   {
+    "inliers_mean": 90.3,
+    "inliers_std": 7.82368199762746,
+    "at_tau3_mean": 150.7,
+    "at_tau3_std": 9.59218431849597
+   },
+   {
+    "inliers_mean": 88.5,
+    "inliers_std": 0.9219544457292888,
+    "at_tau3_mean": 116.9,
+    "at_tau3_std": 1.2206555615733703
+   },
+   {
+    "inliers_mean": 65.0,
+    "inliers_std": 1.3416407864998738,
+    "at_tau3_mean": 79.3,
+    "at_tau3_std": 1.0999999999999999
+   },
+   {
+    "inliers_mean": 57.8,
+    "inliers_std": 1.4000000000000001,
+    "at_tau3_mean": 65.2,
+    "at_tau3_std": 0.6
+   }
+  ],
+  "mean": {
+   "inliers_mean": 83.5875,
+   "inliers_std": 2.5247476056475415,
+   "at_tau3_mean": 113.86875,
+   "at_tau3_std": 2.0732125539112487
+  }
+ },
+ "iter500_tau3": {
+  "pairs": [
+   {
+    "inliers_mean": 89.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 89.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 93.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 93.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 102.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 102.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 133.6,
+    "inliers_std": 1.2,
+    "at_tau3_mean": 133.6,
+    "at_tau3_std": 1.2
+   },
+   {
+    "inliers_mean": 139.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 139.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 135.4,
+    "inliers_std": 0.4898979485566356,
+    "at_tau3_mean": 135.4,
+    "at_tau3_std": 0.4898979485566356
+   },
+   {
+    "inliers_mean": 134.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 134.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 127.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 127.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 111.7,
+    "inliers_std": 1.1874342087037917,
+    "at_tau3_mean": 111.7,
+    "at_tau3_std": 1.1874342087037917
+   },
+   {
+    "inliers_mean": 122.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 122.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 160.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 160.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 143.8,
+    "inliers_std": 1.8330302779823358,
+    "at_tau3_mean": 143.8,
+    "at_tau3_std": 1.8330302779823358
+   },
+   {
+    "inliers_mean": 163.0,
+    "inliers_std": 1.7888543819998317,
+    "at_tau3_mean": 163.0,
+    "at_tau3_std": 1.7888543819998317
+   },
+   {
+    "inliers_mean": 130.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 130.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 80.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 80.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 67.1,
+    "inliers_std": 0.30000000000000004,
+    "at_tau3_mean": 67.1,
+    "at_tau3_std": 0.30000000000000004
+   }
+  ],
+  "mean": {
+   "inliers_mean": 120.6625,
+   "inliers_std": 0.4249510510776622,
+   "at_tau3_mean": 120.6625,
+   "at_tau3_std": 0.4249510510776622
+  }
+ },
+ "iter500_tau10": {
+  "pairs": [
+   {
+    "inliers_mean": 89.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 89.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 96.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 93.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 106.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 103.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 140.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 134.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 142.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 139.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 139.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 136.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 135.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 134.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 132.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 127.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 128.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 112.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 146.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 125.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 168.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 160.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 162.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 143.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 175.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 165.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 138.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 131.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 97.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 83.0,
+    "at_tau3_std": 0.0
+   },
+   {
+    "inliers_mean": 69.0,
+    "inliers_std": 0.0,
+    "at_tau3_mean": 68.0,
+    "at_tau3_std": 0.0
+   }
+  ],
+  "mean": {
+   "inliers_mean": 128.875,
+   "inliers_std": 0.0,
+   "at_tau3_mean": 121.375,
+   "at_tau3_std": 0.0
+  }
+ }
+}

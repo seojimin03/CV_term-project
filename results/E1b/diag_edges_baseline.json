@@ -1,0 +1,42 @@
+{
+  "frame": "set1_e30/frame_000.jpg",
+  "edge_like_fraction": 0.7259414225941423,
+  "pairs": {
+    "down1.5": {
+      "edge_n": 110,
+      "edge_prec": 0.11818181818181818,
+      "corner_n": 37,
+      "corner_prec": 0.7297297297297297
+    },
+    "down2.0": {
+      "edge_n": 149,
+      "edge_prec": 0.3087248322147651,
+      "corner_n": 56,
+      "corner_prec": 0.6964285714285714
+    },
+    "down3.0": {
+      "edge_n": 93,
+      "edge_prec": 0.11827956989247312,
+      "corner_n": 24,
+      "corner_prec": 0.375
+    },
+    "rot15": {
+      "edge_n": 91,
+      "edge_prec": 0.02197802197802198,
+      "corner_n": 47,
+      "corner_prec": 0.6808510638297872
+    },
+    "rot30": {
+      "edge_n": 131,
+      "edge_prec": 0.35877862595419846,
+      "corner_n": 80,
+      "corner_prec": 0.75
+    },
+    "rot90": {
+      "edge_n": 143,
+      "edge_prec": 0.6993006993006993,
+      "corner_n": 45,
+      "corner_prec": 0.8
+    }
+  }
+}
