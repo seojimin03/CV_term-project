@@ -106,7 +106,8 @@ def e5(folder="data/set1_e30"):
     i = len(gray) - 1; H = T @ Href[i]
     c = load_color(files[i])
     a, ma = warp_forward(c, H, (W, Hc), "nearest"); b, mb = warp_inverse(c, H, (W, Hc), "bilinear")
-    ys, xs = np.nonzero(mb); cy, cx = int(ys.mean()), int(xs.mean())
+    # crop around where the source frame's textured centre (books) lands on the canvas
+    cx, cy = [int(v) for v in project(H, np.array([[700.0, 420.0]]))[0]]
     crop = lambda im: (np.clip(im[cy - 150:cy + 150, cx - 200:cx + 200], 0, 1) * 255).astype(np.uint8)
     cv2.imwrite(str(FIG / "E5_last_frame_forward_nearest_vs_inverse_bilinear.png"), np.hstack([crop(a), 255 * np.ones((300, 6, 3), np.uint8), crop(b)]))
 
