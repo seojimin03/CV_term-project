@@ -6,7 +6,7 @@
 ## 2026-12-12 (토)
 
 | 물은 것 | 받은 답 | 유지·수정 | 발견한 오류 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 인수인계 문서 기준으로 오늘 할 일 정리 | 일몰 전 촬영 우선, 실내 대안, 시간표 | 실내(실습실)로 결정 | - |
 | 이 장소에서 어떻게 찍나, Set 2용 물체 | 흰 벽/천장 피하기, 렌즈 축 회전, 책/박스를 0.5~1 m에 | 카트에 책 올려서 사용 | - |
 | 두 장소 중 어디가 나은가 | 실습실(텍스처 분포, 조명) | 유지 | - |
@@ -22,24 +22,24 @@
 ### 확인이 필요한 AI 주장 (아직 미검증)
 
 - 메타데이터 필드 의미(노출 시간, 게인)는 Claude가 값 패턴으로 추정. 잠금 영상에서 고정된다는 대조 결과는 있지만 공식 문서는 없음.
-- E8의 1/cos³θ 근사 (이전 대화).
+- ~~E8의 1/cos³θ 근사 (이전 대화).~~ → 12/14 E8에서 확인: 프레임 중심에서만 맞는 근사였음 (AI 오류 5).
 
 ### 코드
 
 | 파일 | 물은 것 | AI가 쓴 것 | 내가 확인/수정한 것 |
-|---|---|---|---|
-| src/filters.py, tests/check_filters.py | 4단계 filters.py 작성 | load_gray, gaussian_kernel(반경 ceil(3σ), 정규화), reflect 패딩 separable convolution, 중심차분 gradient, cv2 대조 스크립트 | cv2.GaussianBlur(BORDER_REFLECT_101)와 최대 오차 1e-15 수준, gradient 오차 0 확인. (검토 후 수정 사항 기록) |
+| --- | --- | --- | --- |
+| src/filters.py, tests/check_filters.py | 4단계 filters.py 작성 | load_gray, gaussian_kernel(반경 ceil(3σ), 정규화), reflect 패딩 separable convolution, 중심차분 gradient, cv2 대조 스크립트 | cv2.GaussianBlur(BORDER_REFLECT_101)와 최대 오차 1e-15 수준, gradient 오차 0 확인. 코드 수정은 없음. 주석을 한국어로 옮기며 reflect 패딩과 중심차분을 쓴 이유를 확인했고, 이 이유를 보고서 표 1에 썼다. |
 | src/harris.py, tests/check_harris.py | 5단계 Harris | 구조 텐서 + 가우시안 창, R = det − k·tr², 3×3 NMS, 상대 임계값, 테두리 제외, rot90/체커보드 검사 | 상대 임계값 0.01 → 0.001로 수정(실제 프레임에서 개수가 너무 적었음) |
-| src/sift_detect.py, tests/check_sift_detect.py | 6단계 SIFT 검출 | 증분 블러 scale space, 슬라이싱 decimation, DoG, 분리형 3×3×3 max로 26-이웃 극값, contrast 0.03, 블롭/rot90 검사 | (검토 후 기록) |
-| src/sift_desc.py, src/match.py, tests/check_desc_match.py, tests/diag_e1b_edges.py | 7단계 디스크립터 + ratio test | baseline 디스크립터(36-bin 방향, 회전 16×16, 4×4×8, 단위 정규화), 행렬곱 기반 NN + ratio test, 예비 baseline 표, 에지형/코너형 분리 진단 | (검토 후 기록) |
+| src/sift_detect.py, tests/check_sift_detect.py | 6단계 SIFT 검출 | 증분 블러 scale space, 슬라이싱 decimation, DoG, 분리형 3×3×3 max로 26-이웃 극값, contrast 0.03, 블롭/rot90 검사 | 유지. 주석을 한국어로 옮기며 증분 블러가 √(σᵢ² − σᵢ₋₁²)인 이유와 [::2, ::2]가 test_pairs의 좌표 규약과 맞는 이유를 확인했다. 블롭 검사에서 σ가 실제의 0.85배로 나오는 것을 보고 서브픽셀/서브스케일 보간을 E1b 후보로 남기기로 했다. |
+| src/sift_desc.py, src/match.py, tests/check_desc_match.py, tests/diag_e1b_edges.py | 7단계 디스크립터 + ratio test | baseline 디스크립터(36-bin 방향, 회전 16×16, 4×4×8, 단위 정규화), 행렬곱 기반 NN + ratio test, 예비 baseline 표, 에지형/코너형 분리 진단 | 유지. 예비 baseline에서 SIFT가 회전 15°에 25%밖에 안 되는데 같은 디스크립터의 Harris는 86%인 것을 보고, 디스크립터가 아니라 검출점 문제라는 진단(에지형 73%)을 받아들여 E1b 첫 개선을 에지 제거로 정했다. |
 | src/homography.py, chain.py, warp.py, blend.py, pipeline.py, run_first_panorama.py, tests/check_homography.py | 8~9단계 | Hartley 정규화 + DLT + 대칭 transfer error + 적응형 RANSAC + 반복 refit, 체이닝/캔버스, inverse·forward 워핑, 행별 α 밴드 블렌딩, 파이프라인 | AI가 처음 쓴 단일 refit이 합성 테스트에서 0.55 px로 나와 반복 refit으로 수정 (AI 출력 오류 사례 3) |
 
 ## 2026-12-14 (월)
 
 | 물은 것 | 받은 답 | 유지·수정 | 발견한 오류 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 예측을 IV 도입부 vs 실험별 첫 문단 | 실험별 첫 문단 + 도입부에 커밋 근거 | 실험별로 작성. E9 예측은 내 생각 그대로 유지(구체화 제안은 받지 않음) | - |
-| 예측 검토 | E1b의 clip 설명이 다른 개념(PPO)이라는 지적 등 | (반영 여부 기록) | - |
+| 예측 검토 | E1b의 clip 설명이 다른 개념(PPO)이라는 지적 등 | 예측은 실험 전에 커밋한 원문이라 고치지 않고, E1b 해석 문단에 바른 정의를 적었다. 에지 제거의 precision 논리가 약하다는 지적도 같은 방식으로 해석에서 다뤘다. | - |
 | E1b 진행 | 플래그 기반 개선 + 실패 진단 지표(repeat, ori_err, near_miss) | 유지 | - |
 | E5 hole 계산 | AI가 쓴 footprint 정의가 반 픽셀 넓어 inverse에서도 hole이 셈해짐 | 정의 수정 | **AI 오류 4**: hole 정의 버그 |
 | E8 | 이전에 AI가 제시한 1/cos³θ 근사 | 프레임 중심에만 맞는 근사였음. 면적 stretch는 크게 과소평가 | **AI 오류 5**: 근사의 적용 범위를 말하지 않음 |
@@ -49,17 +49,17 @@
 ## 2026-12-15 (화)
 
 | 물은 것 | 받은 답 | 유지·수정 | 발견한 오류 |
-|---|---|---|---|
-| 보고서용 그림·표 | tools/make_tables.py: results/*.json에서만 그림 7장(results/report_figs), 표 11개(results/tables) 생성 | (검토 후 기록) | - |
-| 보고서 Ⅳ 결과·해석, Ⅴ 분석 초안 | Claude가 Term Project_12223552_서지민_초안.docx에 작성 (원본 docx는 그대로). 예측 문단은 내가 쓴 원문 그대로 둠 | (내가 고친 문장을 여기에 기록) | 초안 작성 스크립트가 목차 줄을 실험 제목으로 인식해 목차에 본문을 넣었던 버그, E9 결과가 빠졌던 버그 → 수정 |
-| README 초안 | 환경, 데이터, 실험별 명령, 코드 구조 표, 참고 | (검토 후 기록) | 실행 시간을 "10초~1분"으로 적었다가 E1b가 3분 가까이 걸려 수정 |
+| --- | --- | --- | --- |
+| 보고서용 그림·표 | tools/make_tables.py: results/*.json에서만 그림 7장(results/report_figs), 표 11개(results/tables) 생성 | 그림 7장을 직접 열어 보고, E5 확대가 흰 벽만 보여 차이가 안 보이는 것과 E6 확대에서 ghosting이 안 보이는 것을 지적해 확대 위치를 바꾸게 했다. 표 숫자는 results/*.json에서만 읽는 것을 확인했다. | - |
+| 보고서 Ⅳ 결과·해석, Ⅴ 분석 초안 | Claude가 Term Project_12223552_서지민_초안.docx에 작성 (원본 docx는 그대로). 예측 문단은 내가 쓴 원문 그대로 둠 | 초안을 읽고 Word에서 직접 고쳤다(그 뒤 Word의 Claude로 15쪽 → 10쪽 축소). 결과와 해석 수치는 표와 대조했다. Ⅴ-3에서 Word의 Claude가 지운 원인 문장은 PDF 2.4-3 요건(증상/추가/배운 곳/제거 시 결과) 때문에 다시 넣었다. | 초안 작성 스크립트가 목차 줄을 실험 제목으로 인식해 목차에 본문을 넣었던 버그, E9 결과가 빠졌던 버그 → 수정 |
+| README 초안 | 환경, 데이터, 실험별 명령, 코드 구조 표, 참고 | 유지. 실험별 명령이 run.py의 플래그와 맞는지 확인했고, 원본 영상 줄을 GitHub Releases(original-video) 링크로 바꿨다. requirements.txt의 주석은 GitHub에서 직접 고쳤다. | 실행 시간을 “10초~1분”으로 적었다가 E1b가 3분 가까이 걸려 수정 |
 | run.py에 E1b, panorama 플래그 | PDF의 실험당 플래그 하나 요구를 맞춤 | 유지 | - |
-| 보고서 Ⅰ~Ⅲ, Ⅵ, 부록 초안 | Claude가 초안.docx에 작성. 부록은 dev_log/ai_log를 표 3개로 요약 | (내가 고친 문장을 여기에 기록) | Ⅳ 도입부 원문의 "예측에 그 사실을 표시했다"는 실제와 달라서 "미리 본 결과는 E1a 축소 쌍, E1b baseline, E3 합성 점"으로 고침. 초안 스크립트가 Ⅵ 처리 후 상태를 안 바꿔 참고문헌과 부록 메모가 사라졌던 버그 수정 |
+| 보고서 Ⅰ~Ⅲ, Ⅵ, 부록 초안 | Claude가 초안.docx에 작성. 부록은 dev_log/ai_log를 표 3개로 요약 | 초안을 바탕으로 직접 다듬었다. 분량 때문에 그림 1(프레임 예시)과 Ⅲ-2의 검증 수치 일부를 뺐고(검증 결과는 tests/와 dev_log에 남음), Ⅱ-2의 비잠금 영상 확인 문장은 측정 근거라서 짧게 되살렸다. | Ⅳ 도입부 원문의 “예측에 그 사실을 표시했다”는 실제와 달라서 “미리 본 결과는 E1a 축소 쌍, E1b baseline, E3 합성 점”으로 고침. 초안 스크립트가 Ⅵ 처리 후 상태를 안 바꿔 참고문헌과 부록 메모가 사라졌던 버그 수정 |
 
 ## 2026-12-16 (수)
 
 | 물은 것 | 받은 답 | 유지·수정 | 발견한 오류 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 15쪽 → 10쪽 축소 | (claude.ai) Word의 Claude에 줄 프롬프트 작성 → (Word의 Claude) 그림·표 크기 조정, 문장 축소, 지운 숫자·사실 목록 보고 | 지운 것 중 Ⅴ-3의 원인 문장, Ⅱ-2의 비잠금 확인 문장은 PDF 2.4-3 요건 때문에 짧게 되살림 | - |
 | 최종 대조 | 예측 원문, 핵심 수치, 그림·표 번호 자동 대조 | 이상 없음 | - |
 | 영상 업로드 | GitHub Releases 권장 (파일당 2 GiB 한도) | Releases 사용 | - |
