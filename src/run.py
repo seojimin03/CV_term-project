@@ -1,4 +1,5 @@
-"""One command per experiment:  python src/run.py --exp E2   (E2 E4 E5 E6 E8 E9; E1a E3 E7 need check points)
+"""One command per experiment:  python src/run.py --exp E1a | E1b | E2 | ... | E9 | panorama
+(E1a, E3, E7 read the hand-marked check points in data/set1_e30/check_points.json)
 Every number in the report comes from results/<EXP>.json written here. Seeds are fixed."""
 import sys, json, pathlib, argparse, time
 import numpy as np
@@ -312,8 +313,18 @@ def e7():
               f"drift vs every5: first {out['drift_vs_every5_first_px']:5.2f} px  last {out['drift_vs_every5_last_px']:5.2f} px")
     save("E7", res)
 
+def e1b():
+    """E1b: forward steps, ablation and rejected changes on the test pairs -> results/E1b/summary.json."""
+    import runpy
+    runpy.run_path(str(ROOT / "src/exp_e1b_ablation.py"), run_name="__main__")
+
+def panorama():
+    """Final Set 1 panorama with the chosen settings -> results/panorama_set1_final.png (+ .json)."""
+    import runpy
+    runpy.run_path(str(ROOT / "src/run_first_panorama.py"), run_name="__main__")
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--exp", required=True)
     a = ap.parse_args(); t = time.time()
-    {"E1a": e1a, "E3": e3, "E7": e7, "E2": e2, "E4": e4, "E5": e5, "E6": e6, "E8": e8, "E9": e9}[a.exp]()
+    {"E1a": e1a, "E1b": e1b, "panorama": panorama, "E3": e3, "E7": e7, "E2": e2, "E4": e4, "E5": e5, "E6": e6, "E8": e8, "E9": e9}[a.exp]()
     print(f"{a.exp} done in {time.time() - t:.0f}s")

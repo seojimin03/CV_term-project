@@ -59,7 +59,7 @@ def fig_data():
 
 # ---------------- Fig 2: final panorama (crop to content) ----------------
 def fig_pano():
-    for name, src in (("fig2_panorama_set1", R / "panorama_set1_first.png"),):
+    for name, src in (("fig2_panorama_set1", R / "panorama_set1_final.png"),):
         im = cv2.imread(str(src)); m = im.max(2) > 0
         ys, xs = np.nonzero(m); im = im[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
         s = 2400 / im.shape[1]; im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)

@@ -64,7 +64,7 @@ def composite(frames_color, Hs_ref, ref, interp="bilinear", forward=False, band=
     return mosaic, mmask, {"canvas": [W, Hc], "frames_dropped": [int(i) for i in np.nonzero(~ok)[0]]}
 
 
-def stitch(frames_dir, out_png, ref="middle", **kw):
+def stitch(frames_dir, out_png, ref="middle", band=None, **kw):
     t0 = time.time()
     files = sorted(pathlib.Path(frames_dir).glob("frame_*.jpg"))
     gray = [load_gray(f) for f in files]
@@ -72,7 +72,7 @@ def stitch(frames_dir, out_png, ref="middle", **kw):
     r = len(files) // 2 if ref == "middle" else (0 if ref == "first" else int(ref))
     Hs, stats, _ = pairwise(gray, **kw)
     Hs_ref = chain_homographies(Hs, r)
-    pano, mask, info = composite(color, Hs_ref, r)
+    pano, mask, info = composite(color, Hs_ref, r, band=band)
     out_png = pathlib.Path(out_png); out_png.parent.mkdir(parents=True, exist_ok=True)
     cv2.imwrite(str(out_png), (np.clip(pano, 0, 1) * 255).astype(np.uint8))
     info.update(frames=len(files), ref=r, pairs=stats, seconds=round(time.time() - t0, 1))
