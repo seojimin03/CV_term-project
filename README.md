@@ -80,5 +80,3 @@ python tools/make_tables.py        # 보고서 그림(results/report_figs)과 �
 - M. A. Fischler, R. C. Bolles, Random sample consensus, CACM 1981 (RANSAC)
 - O. Chum, J. Matas, J. Kittler, Locally optimized RANSAC, DAGM 2003 (반복 refit과 같은 아이디어)
 - C. Harris, M. Stephens, A combined corner and edge detector, 1988
-- 과제 제공 코드: `extract_frames.py`, `test_pairs.py` (수정하지 않음)
-- 코드 작성에 생성형 AI(Claude)를 사용했다. 무엇을 맡기고 무엇을 고쳤는지는 `logs/ai_log.md`와 보고서 부록에 있다.
