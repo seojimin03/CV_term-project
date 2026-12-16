@@ -21,7 +21,7 @@ def warp_inverse(img, H, canvas_wh, interp="bilinear"):
     W, Hc = canvas_wh
     h, w = img.shape[:2]
     img3 = img if img.ndim == 3 else img[..., None]
-    out = np.zeros((Hc, W, img3.shape[2]), np.float32); mask = np.zeros((Hc, W), bool)   # float32: a full 4K-wide canvas in float64 does not fit in memory
+    out = np.zeros((Hc, W, img3.shape[2]), np.float32); mask = np.zeros((Hc, W), bool)   # float32: 4K 폭 캔버스 전체를 float64로 잡으면 메모리에 들어가지 않음
     x0, y0, x1, y1 = _bbox(H, w, h, W, Hc)
     if x1 < x0 or y1 < y0:
         return out, mask
@@ -86,9 +86,9 @@ def warp_forward(img, H, canvas_wh, interp="nearest"):
 
 
 def footprint(H, w, h, canvas_wh):
-    """Canvas pixels whose inverse map lands inside the source image domain [0, w-1] x [0, h-1]
-    (where a value is defined). Used to count holes in E5: hole = inside the footprint, not filled.
-    The half-pixel ring outside the outermost pixel centres is excluded on purpose: no method
-    has data there, so counting it would charge every method for the frame's own border."""
+    """역변환한 위치가 원본 이미지 영역 [0, w-1] x [0, h-1] 안에 들어가는 캔버스 픽셀(값이 정의되는 곳).
+    E5에서 구멍을 셀 때 쓴다: 구멍 = footprint 안인데 채워지지 않은 픽셀.
+    가장 바깥 픽셀 중심보다 바깥쪽인 반 픽셀 띠는 일부러 뺐다. 어느 방법도 그곳에는 데이터가 없으므로,
+    포함하면 모든 방법이 프레임 자체의 테두리 때문에 구멍이 있는 것처럼 계산된다."""
     _, m = warp_inverse(np.zeros((h, w)), H, canvas_wh, "bilinear")
     return m

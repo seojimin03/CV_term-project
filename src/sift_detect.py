@@ -86,7 +86,7 @@ def find_extrema(dogs, s=3, sigma0=1.6, contrast_thresh=0.03, border=5, edge_r=N
             out.append(np.column_stack([fx * scale, fy * scale, sigma0 * k ** fl * scale,
                                         np.full(len(ls), o), ls]))
             resp.append(val)
-    # the same extremum can be reached from neighbouring starts after sub-pixel moves: drop duplicates
+    # sub-pixel 이동 후에는 이웃한 시작점들이 같은 극값에 도달할 수 있으므로 중복을 제거한다
     kps = np.concatenate(out).astype(np.float64)
     resp = np.concatenate(resp)
     order = np.argsort(-resp)
@@ -100,16 +100,16 @@ def find_extrema(dogs, s=3, sigma0=1.6, contrast_thresh=0.03, border=5, edge_r=N
 
 
 def _refine(d, ls, ys, xs, subpixel, edge_r, thr, border, max_steps=5):
-    """E1b improvements on the detector (Lowe 2004, IJCV, Sec. 4 and 4.1).
+    """검출기에 대한 E1b 개선 (Lowe 2004, IJCV, 4절과 4.1절).
 
-    subpixel: fit a 3-D quadratic to D around the sample (Taylor expansion) and move to its
-      extremum, offset = -H^-1 g; if any |offset| > 0.5 the extremum is nearer another sample,
-      so step there and refit (at most 5 times). Integer positions are only accurate to the
-      sampling grid, which at octave o is 2^o original pixels; test_pairs scores within 2 px.
-      The contrast test is then applied to the interpolated value D(x^) = D + 0.5 g.offset.
-    edge_r: reject points whose 2x2 spatial Hessian has tr^2/det >= (r+1)^2/r (or det <= 0):
-      one large and one small principal curvature = an edge, poorly localized along it.
-    Returns int (l, y, x), float (l, y, x), |D|, keep mask.
+    subpixel: 샘플 주변의 D에 3차원 2차 함수를 맞추고(테일러 전개) 그 극값으로 옮긴다,
+      offset = -H^-1 g. |offset| 중 하나라도 0.5보다 크면 극값이 다른 샘플에 더 가깝다는 뜻이므로
+      그 샘플로 옮겨서 다시 맞춘다(최대 5회). 정수 위치는 샘플링 격자 간격만큼만 정확한데, 옥타브 o에서
+      그 간격은 원본 픽셀 2^o개이고 test_pairs는 2 px 이내로 채점하기 때문에 필요하다.
+      그다음 contrast 검사는 보간된 값 D(x^) = D + 0.5 g.offset에 적용한다.
+    edge_r: 2x2 공간 Hessian이 tr^2/det >= (r+1)^2/r (또는 det <= 0)인 점을 제거한다.
+      주곡률 하나는 크고 하나는 작다 = 에지이고, 에지를 따라가는 방향으로는 위치가 잘 정해지지 않는다.
+    반환값: 정수 (l, y, x), 실수 (l, y, x), |D|, keep 마스크.
     """
     L, Hh, W = d.shape
     li, yi, xi = ls.copy(), ys.copy(), xs.copy()
@@ -149,7 +149,7 @@ def _refine(d, ls, ys, xs, subpixel, edge_r, thr, border, max_steps=5):
             out = (li < 1) | (li > L - 2) | (yi < border) | (yi >= Hh - border) | (xi < border) | (xi >= W - border)
             keep[out] = False; active[out] = False
             li[out], yi[out], xi[out] = 1, border, border
-        keep[active] = False                         # did not converge
+        keep[active] = False                         # 수렴하지 않음
         c, g, Hm, *_ = derivs(li, yi, xi)
         val = np.abs(c + 0.5 * (g * off).sum(1))
         keep &= val > thr

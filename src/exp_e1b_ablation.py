@@ -1,6 +1,6 @@
-"""E1b summary: forward steps, ablation of the final version, and rejected additions.
-Also re-runs baseline vs final on a second frame (frame_008) to check the gain is not specific
-to frame_000. Writes results/E1b/summary.json."""
+"""E1b 정리: 기능을 단계별로 추가한 결과, 최종 버전의 ablation(하나씩 빼 보기), 채택하지 않은 추가 기능.
+이득이 frame_000에서만 나온 것이 아닌지 확인하려고 두 번째 프레임(frame_008)에서 baseline과 최종
+버전을 다시 비교한다. 결과는 results/E1b/summary.json에 저장한다."""
 import sys, json, pathlib
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]

@@ -19,8 +19,8 @@ def load_color(path):
 
 
 def features(gray, detector="sift", frozen=True):
-    """Key-points + descriptors. frozen=True uses the E1b final configuration (sift_config);
-    Harris gets the same descriptor settings, so E1a compares detectors only."""
+    """키포인트 + 디스크립터. frozen=True이면 E1b 최종 설정(sift_config)을 쓴다.
+    Harris도 같은 디스크립터 설정을 쓰므로, E1a에서는 검출기만 비교하게 된다."""
     det = sift_config.DETECT if frozen else sift_config.BASELINE_DETECT
     des = sift_config.DESCRIBE if frozen else sift_config.BASELINE_DESCRIBE
     kps, _ = detect_sift(gray, **det) if detector == "sift" else detect_harris(gray)

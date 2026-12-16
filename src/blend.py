@@ -42,11 +42,11 @@ def alpha_blend(mosaic, m_mask, new, n_mask, band=None, stats=None):
     sub[r_ov] = blended[r_ov]
     out[rows] = sub
     if stats is not None:
-        # E6 metrics, measured on luminance in [0, 1] over this overlap:
-        #  ghosting = mean over overlap pixels of alpha(1-alpha)|I1-I2|: zero where one image wins
-        #             outright, largest where misaligned content is mixed half-half (double image)
-        #  seam     = mean |horizontal step| of the result across the seam column, i.e. how abruptly
-        #             the image changes where one frame hands over to the other
+        # E6 지표: 이 겹침 영역에서 [0, 1] 범위의 밝기(luminance)로 측정한다.
+        #  ghosting = 겹침 픽셀들의 alpha(1-alpha)|I1-I2| 평균. 한 이미지가 온전히 차지하는 곳은 0이고,
+        #             어긋난 내용이 반반 섞이는 곳(이중상)에서 가장 크다.
+        #  seam     = 이음선 열을 가로지르는 결과 이미지의 |가로 방향 밝기 차이| 평균. 즉 한 프레임에서
+        #             다른 프레임으로 넘어가는 곳에서 이미지가 얼마나 급하게 바뀌는지를 나타낸다.
         a = alpha_new[..., 0]
         g1 = mosaic[rows].mean(-1); g2 = new[rows].mean(-1)
         diff = np.abs(g1 - g2)

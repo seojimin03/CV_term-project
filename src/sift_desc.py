@@ -47,26 +47,25 @@ def _octave_layer(kps, s, sigma0):
 
 def describe(img, kps, n_octaves=4, s=3, sigma0=1.6, pyr=None,
              ori_refine=False, secondary=False, scale_window=False, soft=False, clip=None):
-    """Return (desc (M,128), kept_idx (M,), angles (M,)) for the key-points that fit in the image.
+    """이미지 안에 들어가는 키포인트의 (desc (M,128), kept_idx (M,), angles (M,))를 반환한다.
 
-    kept_idx indexes into kps (a key-point can appear more than once with `secondary`).
-    Points whose rotated window leaves the octave image are dropped instead of padded, because
-    padded content does not exist in the other image and can only match by accident.
+    kept_idx는 kps에 대한 인덱스이다(`secondary`를 켜면 한 키포인트가 여러 번 나올 수 있다).
+    회전한 윈도우가 옥타브 이미지를 벗어나는 점은 패딩하지 않고 버린다. 패딩으로 만든 내용은
+    상대 이미지에 존재하지 않아서 우연히만 매칭될 수 있기 때문이다.
 
-    E1b switches (all False = the lecture baseline; sources: Lowe 2004, IJCV, Sec. 5-6):
-      ori_refine   : orientation histogram weighted by a Gaussian (sigma = 1.5 * key-point sigma) and
-                     the peak refined by a parabola through the peak bin and its two neighbours.
-                     Hard 10-degree bins otherwise quantize the angle to +-5 degrees.
-      secondary    : every other histogram peak >= 80% of the highest gives an extra key-point with
-                     that orientation, for corners whose two directions are almost equally strong.
-      scale_window : the 16x16 sample grid is spread over 16 * (sigma / sigma0) octave pixels, so
-                     the window follows the key-point's scale inside the octave, not just per octave.
-      soft         : Gaussian weighting of the samples (sigma = half the window) and trilinear
-                     interpolation into the 2 neighbouring cells in x, y and the 2 nearest
-                     orientation bins, so a sub-cell shift or small rotation moves weight smoothly
-                     between bins instead of jumping.
-      clip         : after unit normalization, cap each entry (e.g. 0.2) and renormalize: limits the
-                     influence of a few very large gradients (non-linear illumination changes).
+    E1b 스위치 (전부 False = 강의 baseline; 출처: Lowe 2004, IJCV, 5-6절):
+      ori_refine   : 방향 히스토그램을 가우시안(sigma = 1.5 * 키포인트 sigma)으로 가중하고, 피크 bin과
+                     양옆 bin 두 개를 지나는 포물선으로 피크 위치를 보정한다.
+                     이렇게 하지 않으면 10도 단위 bin 때문에 각도가 최대 +-5도까지 양자화된다.
+      secondary    : 최고 피크의 80% 이상인 다른 히스토그램 피크마다, 그 방향을 가진 키포인트를
+                     하나씩 추가한다. 두 방향이 거의 똑같이 강한 코너를 위한 것이다.
+      scale_window : 16x16 샘플 격자를 16 * (sigma / sigma0) 옥타브 픽셀 범위에 펼친다. 그래서
+                     윈도우가 옥타브 단위로만이 아니라 옥타브 안에서도 키포인트의 스케일을 따라간다.
+      soft         : 샘플을 가우시안(sigma = 윈도우의 절반)으로 가중하고, x, y 방향으로 이웃한 셀 2개와
+                     가장 가까운 방향 bin 2개에 trilinear 보간으로 나눠 넣는다. 그래서 셀보다 작은
+                     이동이나 작은 회전이 생겨도 값이 bin 사이에서 갑자기 튀지 않고 부드럽게 옮겨 간다.
+      clip         : 단위 길이로 정규화한 뒤 각 원소를 상한값(예: 0.2)으로 자르고 다시 정규화한다.
+                     아주 큰 기울기 몇 개가 디스크립터를 좌우하지 않게 한다(비선형 조명 변화 대응).
     """
     if pyr is None:
         pyr = build_scale_space(img, n_octaves, s, sigma0)
@@ -77,7 +76,7 @@ def describe(img, kps, n_octaves=4, s=3, sigma0=1.6, pyr=None,
     desc_out, idx_out, ang_out = [], [], []
 
     off = np.arange(WIN) - (WIN - 1) / 2.0
-    ou, ov = np.meshgrid(off, off)                       # ou along x, ov along y
+    ou, ov = np.meshgrid(off, off)                       # ou는 x 방향, ov는 y 방향
     ou, ov = ou.ravel(), ov.ravel()
     cell_id = ((ov + WIN / 2) // CELL).astype(int) * CELL + ((ou + WIN / 2) // CELL).astype(int)
 
@@ -99,7 +98,7 @@ def describe(img, kps, n_octaves=4, s=3, sigma0=1.6, pyr=None,
             if len(sel) == 0:
                 continue
 
-            # --- orientation histogram over a disc of radius 3 * 1.5 * sigma
+            # --- 반경 3 * 1.5 * sigma인 원판에서 구하는 방향 히스토그램
             r = int(np.ceil(3 * 1.5 * sig.max()))
             dy, dx = np.mgrid[-r:r + 1, -r:r + 1]
             dx, dy = dx.ravel(), dy.ravel()
@@ -128,7 +127,7 @@ def describe(img, kps, n_octaves=4, s=3, sigma0=1.6, pyr=None,
             theta = (pos + 0.5) * (2 * np.pi / N_ORI_BINS) - np.pi
             sel_r, xs_r, ys_r, sp_r = sel[rows], xs[rows], ys[rows], spread[rows]
 
-            # --- rotated (and optionally scaled) 16x16 grid, gradients relative to theta
+            # --- theta만큼 회전한(옵션에 따라 크기도 바꾼) 16x16 격자, 기울기는 theta 기준의 상대 방향으로 표현
             c, sn = np.cos(theta)[:, None], np.sin(theta)[:, None]
             uu, vv = ou[None] * sp_r[:, None], ov[None] * sp_r[:, None]
             sx = xs_r[:, None] + c * uu - sn * vv
@@ -143,7 +142,7 @@ def describe(img, kps, n_octaves=4, s=3, sigma0=1.6, pyr=None,
                 np.add.at(d, (np.repeat(np.arange(n), WIN * WIN), (cell_id[None] * N_DESC_BINS + ob).ravel()), m.ravel())
             else:
                 m = m * np.exp(-(ou ** 2 + ov ** 2) / (2 * (WIN / 2) ** 2))[None]
-                cxf = (ou + WIN / 2) / CELL - 0.5; cyf = (ov + WIN / 2) / CELL - 0.5     # cell centres at 0..3
+                cxf = (ou + WIN / 2) / CELL - 0.5; cyf = (ov + WIN / 2) / CELL - 0.5     # 셀 중심이 0..3에 오도록
                 obf = rel / (2 * np.pi) * N_DESC_BINS - 0.5
                 x0, y0 = np.floor(cxf).astype(int), np.floor(cyf).astype(int)
                 wx, wy = cxf - x0, cyf - y0

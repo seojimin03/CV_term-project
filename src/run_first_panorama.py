@@ -1,6 +1,6 @@
-"""Final Set 1 panorama with the settings chosen in the experiments (report V-1):
-frozen SIFT (E1b), ratio 0.75 (E2), tau 3 px + adaptive RANSAC with 100-draw floor (E4), normalized
-DLT + refit (E3), middle reference (E8), inverse bilinear (E5), 50 px alpha band (E6)."""
+"""실험에서 고른 설정으로 만드는 최종 Set 1 파노라마 (보고서 V-1):
+frozen SIFT (E1b), ratio 0.75 (E2), tau 3 px + 최소 100회는 추출하는 적응적 RANSAC (E4),
+정규화 DLT + refit (E3), 가운데 기준 프레임 (E8), 역방향 bilinear (E5), 50 px 알파 band (E6)."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from pipeline import stitch
